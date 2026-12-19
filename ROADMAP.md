@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T19:15Z (merge main, renumber task 9.138)
+Last updated: 2026-12-19T19:17Z (merge main, renumber task 9.139)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1132,6 +1132,8 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 - [x] **9.138** Make the site input table and the README example agree with `action.yml`. Done-when:
 
+- [x] **9.139** Document the nonzero exits where the operator reads them. Done-when:
+
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -1197,7 +1199,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 138 | 138 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 139 | 139 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1208,6 +1210,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | --- | --- | --- |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T16:05Z | Add the five missing inputs to the site spec table and a test that holds the table and the README example to the inputs action.yml declares | 9.138 |
+| 2026-12-19T16:04Z | Add a table of the four exit codes to ARCHITECTURE.md section 7 and a test that holds it to the codes action.yml declares | 9.139 |
 | 2026-12-19T16:01Z | Replace the hand-typed README case counts with the count `sync_readme.count_tests` derives and add a test that holds all four copies to it | 9.137 |
 | 2026-12-19T15:57Z | Add the two CI gates the contributor checks block omitted (`check_action.py`, `sync_readme.py --check`) and a test that reads both workflows and compares | 9.136 |
 | 2026-12-19T15:24Z | `docs/WAVE_SUBMISSION.md` names the runner this repository has (`python3 -m unittest discover -s tests -t tests`, not `pytest`), states the badge's test count, keeps the 167 cases of the first green run beside its job id, and attributes each Scorecard reading (5.2 job 126460914087 at `8a308ac`; 7.4 dated 2026-11-09 with no run recorded; 6.9 job 155684980782 at `91e79a6` on 2026-12-19) instead of presenting 7.4 as live (#150). `tests/test_wave_packet_claims.py` pins the runner, the count, the attribution and the cross-reference. Regenerate progress table and README metrics. | 9.135 |
