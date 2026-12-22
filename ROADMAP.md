@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-22T16:08Z (merge main for PR #293)
+Last updated: 2026-12-22T16:11Z (merge main for PR #292)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1245,6 +1245,11 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   `tests/test_scripts_check_actionpy_step_spans.py` calls `step_spans()` with a next-step
   boundary and with a representative single-step body, asserting the returned line numbers and
   bodies. Production code, escaping, and the hidden state comment are unchanged. **Issue:** #201.
+- [x] **9.163** Pin `step_env_names` boundary behaviour in `scripts/check_action.py:132`. Done-when:
+  `tests/test_scripts_check_actionpy_step_env_names.py` calls `step_env_names()` with an `env:`
+  mapping ending at the next non-env line and with representative mappings, asserting only input
+  references bound through `env:` are returned. Production code, escaping, and the hidden state
+  comment are unchanged. **Issue:** #202.
 
 - [x] **9.128** Put the ROADMAP changelog back in date order and keep it there. Done-when: section 8 rows are non-increasing by date with existing intra-date order left alone, the stray blank line inside the changelog table is gone, and `tests/test_roadmap_changelog_order.py` extracts only section 8, collects every `| YYYY-MM-DD |` row across blank lines, and names both row dates when order breaks. **Issue:** #142.
 - [x] **9.129** Hold the mypy target list to the scripts tree. Done-when: `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` appear in the explicit `pyproject.toml` mypy files list, `mypy` succeeds on the expanded list, and `tests/test_mypy_targets.py` fails when a script is added to the tree and not the list and when a listed file is deleted. **Issue:** #143.
@@ -1332,7 +1337,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 161 | 161 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 162 | 162 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1341,6 +1346,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-22T16:11Z | Add focused boundary and representative unit tests for `check_action.step_env_names` (#202), proving an `env:` mapping stops at its next non-env line and collects input references from representative mappings. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.163 |
 | 2026-12-22T16:08Z | Add focused boundary and representative unit tests for `check_action.step_spans` (#201), proving a new `name:` or `uses:` item ends the previous step and a representative body remains intact through end of input. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.162 |
 | 2026-12-22T16:06Z | Add focused boundary and representative unit tests for `check_action.run_blocks` (#200), proving a block scalar ends at the next step and an inline `run:` remains intact through end of input. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.161 |
 | 2026-12-22T16:03Z | Add focused boundary and representative unit tests for `check_action.ends_body` (#199), proving same-level YAML keys and step items end a `run:` body while a more-indented shell line remains inside it. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.160 |
