@@ -116,6 +116,7 @@ class TestWorkflowPins(unittest.TestCase):
         self.assertEqual(
             [(reference.path, reference.target) for reference in exemptions],
             [
+                (".github/workflows/gauge-matrix.yml", "./"),
                 (".github/workflows/self-check.yml", "./"),
                 (".github/workflows/self-check.yml", "./"),
                 (".github/workflows/watch.yml", "./"),
