@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-22T15:41Z (merge main for PR #298)
+Last updated: 2026-12-22T15:49Z (merge main for PR #297)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1132,6 +1132,31 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   URLs and `mailto:`, resolves relative files and GitHub-style heading fragments, reports
   source file, line and target, and proves it fails on a temporary copy with one heading
   renamed. **Issue:** #137.
+- [x] **9.156** Pin-check every third-party `uses:` outside `action.yml`. Done-when:
+  `tests/test_workflow_pins.py` walks every `*.yml` under `.github/workflows` plus
+  `example/workflow.yml`, records each reference with its path and line, exempts `./`,
+  `docker://` and the example placeholder as an asserted list, refuses a short sha or a
+  pinned action without a `# release comment` with `path:line`, and proves both mutations.
+  No workflow pin changed. **Issue:** #110.
+- [x] **9.157** Key the watch concurrency group by tracking title. Done-when:
+  `.github/workflows/watch.yml` declares a `workflow_dispatch` `title` input defaulting to
+  `Account posture watch`, uses `${{ inputs.title || 'Account posture watch' }}` in both
+  `concurrency.group` (after the `account-posture-watch-` prefix) and `title:`, keeps
+  `cancel-in-progress: false`, and `tests/test_watch_concurrency_group.py` proves the group
+  ends with the title token and the action and write bindings cannot diverge. **Issue:** #104.
+- [x] **9.158** Pin the action's output names and step bindings. Done-when:
+  `tests/test_action_outputs_contract.py` reads `action.yml` as lines, pins the four core
+  outputs `exit-code` (step `gauge`), `changed` (step `write`), `issue-number` (step `write`)
+  and `report-path` (step `gauge`), also holds the shipped `sarif-path` output (step
+  `render`) so the declared set stays exact, names the output and expected step on failure,
+  and proves a rename, removal and a `changed` repointed from `write` to `gauge` fail.
+  Descriptions are not validated and no product file changed. **Issue:** #106.
+- [x] **9.159** Pin the sync state marker prefix and body limit. Done-when:
+  `tests/test_sync_state_contract.py` pins `BODY_LIMIT == 65_536` and
+  `MARKER_PREFIX == "<!-- posture-watch:state v1 "` as migration boundaries, covers
+  `fit_body` at exactly the limit (returned unchanged with zero), one character over with a
+  findings table (at or under the limit, positive count and truncation row), and over the
+  limit without the findings header (negative count). No product change. **Issue:** #108.
 
 - [x] **9.144** Pin `INPUT_REF` boundary behaviour in `scripts/check_action.py:24`. Done-when:
   `tests/test_scripts_check_actionpy_input_ref.py` pins the smallest dotted reference, the
@@ -1294,7 +1319,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 154 | 154 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 158 | 158 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1303,6 +1328,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-22T15:49Z | Close the four contract guards: `tests/test_workflow_pins.py` walks every workflow and the example for full-sha pins with release comments, `watch.yml` keys its concurrency group and title bindings by a new `title` dispatch input with the default fallback, `tests/test_action_outputs_contract.py` pins the four core outputs and their steps plus the shipped `sarif-path`, and `tests/test_sync_state_contract.py` pins `BODY_LIMIT`, `MARKER_PREFIX` and all three `fit_body` returns. Regenerate progress, README metrics and the test badge. | 9.156, 9.157, 9.158, 9.159 |
 | 2026-12-22T12:00Z | Pin `RUN_BLOCK`, `RUN_INLINE`, `SHELL_KEY` and `USING_KEY` boundary behaviour in `scripts/check_action.py` with four focused stdlib-only test modules (#191-#194). Production code, renderer escaping and the hidden state comment are unchanged; regenerate the progress table and README metrics for 1185 tests. | 9.148, 9.149, 9.150, 9.151 |
 | 2026-12-22T05:00Z | Add focused boundary tests for the four remaining `check_action` detection patterns: `INPUT_REF` (#187), `STEP_ID` (#188), `STEP_START` (#189) and `RUN_ANY` (#190). Each module calls the pattern with strings only, never the network, and pins the boundary on both sides plus a representative non-boundary input so a loosened or tightened pattern fails here before a consumer sees it. No production code, renderer escaping or hidden state comment change; regenerate the progress table and README metrics for 1187 tests. | 9.144, 9.145, 9.146, 9.147 |
 | 2026-12-19T20:00Z | Merge upstream #285-#288 (exit code table, site input interface, README case count guard, CONTRIBUTING checks list) with the four integrity guards for #134-#137. Renumber those four rows to 9.140-9.143, complete upstream rows 9.136-9.139 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1129 tests. | 9.136, 9.137, 9.138, 9.139, 9.140, 9.141, 9.142, 9.143 |
