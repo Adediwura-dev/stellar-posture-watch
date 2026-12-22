@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-22T15:49Z (merge main for PR #297)
+Last updated: 2026-12-22T16:03Z (merge main for PR #295)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1232,6 +1232,11 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   `tests/test_scripts_check_actionpy_input_refs.py` pins dot and bracket spellings, multiple
   references, name boundaries and malformed brackets. Production code, escaping and the
   hidden state comment are unchanged. **Issue:** #198.
+- [x] **9.160** Pin `ends_body` boundary behaviour in `scripts/check_action.py:72`. Done-when:
+  `tests/test_scripts_check_actionpy_ends_body.py` calls `ends_body()` with same-level YAML
+  key/list boundaries and with a representative more-indented shell line, asserting the
+  returned boundary booleans. Production code, escaping, and the hidden state comment are
+  unchanged. **Issue:** #199.
 
 - [x] **9.128** Put the ROADMAP changelog back in date order and keep it there. Done-when: section 8 rows are non-increasing by date with existing intra-date order left alone, the stray blank line inside the changelog table is gone, and `tests/test_roadmap_changelog_order.py` extracts only section 8, collects every `| YYYY-MM-DD |` row across blank lines, and names both row dates when order breaks. **Issue:** #142.
 - [x] **9.129** Hold the mypy target list to the scripts tree. Done-when: `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` appear in the explicit `pyproject.toml` mypy files list, `mypy` succeeds on the expanded list, and `tests/test_mypy_targets.py` fails when a script is added to the tree and not the list and when a listed file is deleted. **Issue:** #143.
@@ -1319,7 +1324,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 158 | 158 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 159 | 159 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1328,6 +1333,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-22T16:03Z | Add focused boundary and representative unit tests for `check_action.ends_body` (#199), proving same-level YAML keys and step items end a `run:` body while a more-indented shell line remains inside it. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.160 |
 | 2026-12-22T15:49Z | Close the four contract guards: `tests/test_workflow_pins.py` walks every workflow and the example for full-sha pins with release comments, `watch.yml` keys its concurrency group and title bindings by a new `title` dispatch input with the default fallback, `tests/test_action_outputs_contract.py` pins the four core outputs and their steps plus the shipped `sarif-path`, and `tests/test_sync_state_contract.py` pins `BODY_LIMIT`, `MARKER_PREFIX` and all three `fit_body` returns. Regenerate progress, README metrics and the test badge. | 9.156, 9.157, 9.158, 9.159 |
 | 2026-12-22T12:00Z | Pin `RUN_BLOCK`, `RUN_INLINE`, `SHELL_KEY` and `USING_KEY` boundary behaviour in `scripts/check_action.py` with four focused stdlib-only test modules (#191-#194). Production code, renderer escaping and the hidden state comment are unchanged; regenerate the progress table and README metrics for 1185 tests. | 9.148, 9.149, 9.150, 9.151 |
 | 2026-12-22T05:00Z | Add focused boundary tests for the four remaining `check_action` detection patterns: `INPUT_REF` (#187), `STEP_ID` (#188), `STEP_START` (#189) and `RUN_ANY` (#190). Each module calls the pattern with strings only, never the network, and pins the boundary on both sides plus a representative non-boundary input so a loosened or tightened pattern fails here before a consumer sees it. No production code, renderer escaping or hidden state comment change; regenerate the progress table and README metrics for 1187 tests. | 9.144, 9.145, 9.146, 9.147 |
