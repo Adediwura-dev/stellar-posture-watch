@@ -166,7 +166,7 @@ class TestContributingGates(unittest.TestCase):
                 "  scan:\n"
                 "    steps:\n"
                 "      - run: python3 -I .github/scripts/malware_scan.py\n"
-                "      - run: cp scripts/sync_issue.py \"$RUNNER_TEMP/copy/\"\n"
+                '      - run: cp scripts/sync_issue.py "$RUNNER_TEMP/copy/"\n'
             )
         }
         self.assertEqual(missing_gate_commands(self.contributing, workflows), [])
